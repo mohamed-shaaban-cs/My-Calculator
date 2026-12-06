@@ -77,7 +77,7 @@
             this.Result.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Result.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Result.Location = new System.Drawing.Point(309, 325);
-            this.Result.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Result.Margin = new System.Windows.Forms.Padding(2);
             this.Result.Name = "Result";
             this.Result.Size = new System.Drawing.Size(74, 89);
             this.Result.TabIndex = 1;
@@ -89,7 +89,7 @@
             // 
             this.zero.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.zero.Location = new System.Drawing.Point(94, 358);
-            this.zero.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.zero.Margin = new System.Windows.Forms.Padding(2);
             this.zero.Name = "zero";
             this.zero.Size = new System.Drawing.Size(111, 57);
             this.zero.TabIndex = 2;
@@ -101,7 +101,7 @@
             // 
             this.Dote.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Dote.Location = new System.Drawing.Point(218, 357);
-            this.Dote.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Dote.Margin = new System.Windows.Forms.Padding(2);
             this.Dote.Name = "Dote";
             this.Dote.Size = new System.Drawing.Size(78, 56);
             this.Dote.TabIndex = 3;
@@ -114,7 +114,7 @@
             this.plusOrMinusToggle.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.plusOrMinusToggle.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.plusOrMinusToggle.Location = new System.Drawing.Point(4, 357);
-            this.plusOrMinusToggle.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.plusOrMinusToggle.Margin = new System.Windows.Forms.Padding(2);
             this.plusOrMinusToggle.Name = "plusOrMinusToggle";
             this.plusOrMinusToggle.Size = new System.Drawing.Size(78, 56);
             this.plusOrMinusToggle.TabIndex = 4;
@@ -134,13 +134,14 @@
             this.Add.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Add.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Add.Location = new System.Drawing.Point(311, 245);
-            this.Add.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Add.Margin = new System.Windows.Forms.Padding(2);
             this.Add.Name = "Add";
             this.Add.Size = new System.Drawing.Size(73, 65);
             this.Add.TabIndex = 5;
+            this.Add.Tag = "+";
             this.Add.Text = "+";
             this.Add.UseVisualStyleBackColor = false;
-            this.Add.Click += new System.EventHandler(this.Add_Click);
+            this.Add.Click += new System.EventHandler(this.ChangeOperator);
             // 
             // Sub
             // 
@@ -154,20 +155,21 @@
             this.Sub.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Sub.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Sub.Location = new System.Drawing.Point(311, 184);
-            this.Sub.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Sub.Margin = new System.Windows.Forms.Padding(2);
             this.Sub.Name = "Sub";
             this.Sub.Size = new System.Drawing.Size(73, 46);
             this.Sub.TabIndex = 6;
+            this.Sub.Tag = "-";
             this.Sub.Text = "-";
             this.Sub.UseVisualStyleBackColor = false;
-            this.Sub.Click += new System.EventHandler(this.Sub_Click);
+            this.Sub.Click += new System.EventHandler(this.ChangeOperator);
             // 
             // Back
             // 
             this.Back.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.Back.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Back.Location = new System.Drawing.Point(311, 123);
-            this.Back.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Back.Margin = new System.Windows.Forms.Padding(2);
             this.Back.Name = "Back";
             this.Back.Size = new System.Drawing.Size(73, 46);
             this.Back.TabIndex = 7;
@@ -187,13 +189,14 @@
             this.Multiplication.Font = new System.Drawing.Font("Microsoft Tai Le", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Multiplication.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.Multiplication.Location = new System.Drawing.Point(124, 123);
-            this.Multiplication.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Multiplication.Margin = new System.Windows.Forms.Padding(2);
             this.Multiplication.Name = "Multiplication";
             this.Multiplication.Size = new System.Drawing.Size(73, 46);
             this.Multiplication.TabIndex = 8;
+            this.Multiplication.Tag = "x";
             this.Multiplication.Text = "x";
             this.Multiplication.UseVisualStyleBackColor = false;
-            this.Multiplication.Click += new System.EventHandler(this.Multiplication_Click);
+            this.Multiplication.Click += new System.EventHandler(this.ChangeOperator);
             // 
             // Divison
             // 
@@ -206,14 +209,15 @@
             this.Divison.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Divison.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Divison.Location = new System.Drawing.Point(218, 123);
-            this.Divison.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Divison.Margin = new System.Windows.Forms.Padding(2);
             this.Divison.Name = "Divison";
             this.Divison.Size = new System.Drawing.Size(73, 46);
             this.Divison.TabIndex = 9;
+            this.Divison.Tag = "÷";
             this.Divison.Text = "÷";
             this.Divison.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             this.Divison.UseVisualStyleBackColor = false;
-            this.Divison.Click += new System.EventHandler(this.Divison_Click);
+            this.Divison.Click += new System.EventHandler(this.ChangeOperator);
             // 
             // Clear
             // 
@@ -227,7 +231,7 @@
             this.Clear.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.Clear.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Clear.Location = new System.Drawing.Point(9, 123);
-            this.Clear.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Clear.Margin = new System.Windows.Forms.Padding(2);
             this.Clear.Name = "Clear";
             this.Clear.Size = new System.Drawing.Size(94, 46);
             this.Clear.TabIndex = 10;
@@ -246,7 +250,7 @@
             this.button1.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button1.Location = new System.Drawing.Point(9, 298);
-            this.button1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button1.Margin = new System.Windows.Forms.Padding(2);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(73, 46);
             this.button1.TabIndex = 11;
@@ -263,7 +267,7 @@
             this.button2.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button2.Location = new System.Drawing.Point(112, 298);
-            this.button2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button2.Margin = new System.Windows.Forms.Padding(2);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(73, 46);
             this.button2.TabIndex = 12;
@@ -280,7 +284,7 @@
             this.button3.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button3.Location = new System.Drawing.Point(214, 298);
-            this.button3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button3.Margin = new System.Windows.Forms.Padding(2);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(73, 46);
             this.button3.TabIndex = 13;
@@ -297,7 +301,7 @@
             this.button4.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button4.Location = new System.Drawing.Point(9, 244);
-            this.button4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button4.Margin = new System.Windows.Forms.Padding(2);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(73, 46);
             this.button4.TabIndex = 14;
@@ -314,7 +318,7 @@
             this.button5.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button5.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button5.Location = new System.Drawing.Point(112, 244);
-            this.button5.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button5.Margin = new System.Windows.Forms.Padding(2);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(73, 46);
             this.button5.TabIndex = 15;
@@ -331,7 +335,7 @@
             this.button6.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button6.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button6.Location = new System.Drawing.Point(214, 244);
-            this.button6.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button6.Margin = new System.Windows.Forms.Padding(2);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(73, 46);
             this.button6.TabIndex = 16;
@@ -348,7 +352,7 @@
             this.button7.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button7.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button7.Location = new System.Drawing.Point(9, 189);
-            this.button7.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button7.Margin = new System.Windows.Forms.Padding(2);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(73, 46);
             this.button7.TabIndex = 17;
@@ -365,7 +369,7 @@
             this.button8.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button8.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button8.Location = new System.Drawing.Point(112, 189);
-            this.button8.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button8.Margin = new System.Windows.Forms.Padding(2);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(73, 46);
             this.button8.TabIndex = 18;
@@ -382,7 +386,7 @@
             this.button9.Font = new System.Drawing.Font("Microsoft Tai Le", 25.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button9.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button9.Location = new System.Drawing.Point(214, 189);
-            this.button9.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button9.Margin = new System.Windows.Forms.Padding(2);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(73, 46);
             this.button9.TabIndex = 19;
@@ -416,7 +420,7 @@
             this.Controls.Add(this.Result);
             this.Controls.Add(this.Screen);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "MySimpleCalculator";
             this.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.Text = "My Simple Calculator";

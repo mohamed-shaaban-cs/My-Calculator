@@ -45,74 +45,98 @@ namespace MyCalculator
             Calculator.Operator = 'n'; // reset operator
 
         }
-        private void Add_Click(object sender, EventArgs e)
+       /* private void Add_Click(object sender, EventArgs e)
         {
-            if (Screen.Text != "")
-            {
-                if (Calculator.Operator == 'n')
-                {
-                    Calculator.Num1 = Convert.ToSingle(Screen.Text);
-                    Calculator.Operator = '+';
-                    Screen.Text += Calculator.Operator;
-                }
-                else if (Calculator.Operator != '+')
-                {
-                    Screen.Text = Screen.Text.Replace(Calculator.Operator, '+');
-                    Calculator.Operator = '+';
-                }
-            }
+            ChangeOperator('+');
+            //if (Screen.Text != "")
+            //{
+            //    if (Calculator.Operator == 'n')
+            //    {
+            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
+            //        Calculator.Operator = '+';
+            //        Screen.Text += Calculator.Operator;
+            //    }
+            //    else if (Calculator.Operator != '+')
+            //    {
+            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, '+');
+            //        Calculator.Operator = '+';
+            //    }
+            //}
         }
         
         private void Sub_Click(object sender, EventArgs e)
         {
-            if (Screen.Text != "")
-            {
-                if (Calculator.Operator == 'n')
-                {
-                    Calculator.Num1 = Convert.ToSingle(Screen.Text);
-                    Calculator.Operator = '-';
-                    Screen.Text += Calculator.Operator;
-                }
-                else if (Calculator.Operator != '-')
-                {
-                    Screen.Text = Screen.Text.Replace(Calculator.Operator, '-');
-                    Calculator.Operator = '-';
-                }
-            }
+            char newOperator = Convert.ToChar((sender as Button).Tag);
+            ChangeOperator(newOperator);
+            //if (Screen.Text != "")
+            //{
+            //    if (Calculator.Operator == 'n')
+            //    {
+            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
+            //        Calculator.Operator = '-';
+            //        Screen.Text += Calculator.Operator;
+            //    }
+            //    else if (Calculator.Operator != '-')
+            //    {
+            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, '-');
+            //        Calculator.Operator = '-';
+            //    }
+            //}
         }
 
         private void Divison_Click(object sender, EventArgs e)
         {
-            if(Screen.Text!="")
-            {
-                if (Calculator.Operator == 'n')
-                {
-                    Calculator.Num1 = Convert.ToSingle(Screen.Text);
-                    Calculator.Operator = '÷';
-                    Screen.Text += Calculator.Operator;
-                }
-                else if (Calculator.Operator != '÷')
-                {
-                    Screen.Text = Screen.Text.Replace(Calculator.Operator, '÷');
-                    Calculator.Operator = '÷';
-                }
-            }
+            ChangeOperator('÷');
+            //if(Screen.Text!="")
+            //{
+            //    if (Calculator.Operator == 'n')
+            //    {
+            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
+            //        Calculator.Operator = '÷';
+            //        Screen.Text += Calculator.Operator;
+            //    }
+            //    else if (Calculator.Operator != '÷')
+            //    {
+            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, '÷');
+            //        Calculator.Operator = '÷';
+            //    }
+            //}
         }
+
 
         private void Multiplication_Click(object sender, EventArgs e)
         {
+            ChangeOperator('x');
+            //if (Screen.Text != "")
+            //{
+            //    if (Calculator.Operator == 'n')
+            //    {
+            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
+            //        Calculator.Operator = 'x';
+            //        Screen.Text += Calculator.Operator;
+            //    }
+            //    else if (Calculator.Operator != 'x')
+            //    {
+            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, 'x');
+            //        Calculator.Operator = 'x';
+            //    }
+            //}
+        }*/
+        void ChangeOperator(object sender, EventArgs e)
+        {
+            char newOperator = Convert.ToChar((sender as Button).Tag);
             if (Screen.Text != "")
             {
                 if (Calculator.Operator == 'n')
                 {
                     Calculator.Num1 = Convert.ToSingle(Screen.Text);
-                    Calculator.Operator = 'x';
+                    Calculator.Operator = newOperator;
                     Screen.Text += Calculator.Operator;
                 }
-                else if (Calculator.Operator != 'x')
+                else if (Calculator.Operator != newOperator)
                 {
-                    Screen.Text = Screen.Text.Replace(Calculator.Operator, 'x');
-                    Calculator.Operator = 'x';
+                    Screen.Text = Screen.Text.Replace(Calculator.Operator, newOperator);
+                    Calculator.Operator = newOperator;
                 }
             }
         }
