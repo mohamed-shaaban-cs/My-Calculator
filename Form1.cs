@@ -23,20 +23,12 @@ namespace MyCalculator
 
         public ClsCalculator Calculator;
         public string ScreenDefulteValue = "0";
-
-
-
-
-
-
-
-
         
 
         private void Result_Click(object sender, EventArgs e)
         { 
             short index =(short) Screen.Text.IndexOf(Calculator.Operator);
-            if (index == -1||index==Screen.Text.Length-1) // if Operator is set not found set
+            if (index == -1||index==Screen.Text.Length-1) // if Operator is set not found 
                 return;
 
             Calculator.Num2 = Convert.ToSingle(Screen.Text.Substring(index+1));
@@ -45,86 +37,10 @@ namespace MyCalculator
             Calculator.Operator = 'n'; // reset operator
 
         }
-       /* private void Add_Click(object sender, EventArgs e)
-        {
-            ChangeOperator('+');
-            //if (Screen.Text != "")
-            //{
-            //    if (Calculator.Operator == 'n')
-            //    {
-            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
-            //        Calculator.Operator = '+';
-            //        Screen.Text += Calculator.Operator;
-            //    }
-            //    else if (Calculator.Operator != '+')
-            //    {
-            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, '+');
-            //        Calculator.Operator = '+';
-            //    }
-            //}
-        }
-        
-        private void Sub_Click(object sender, EventArgs e)
-        {
-            char newOperator = Convert.ToChar((sender as Button).Tag);
-            ChangeOperator(newOperator);
-            //if (Screen.Text != "")
-            //{
-            //    if (Calculator.Operator == 'n')
-            //    {
-            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
-            //        Calculator.Operator = '-';
-            //        Screen.Text += Calculator.Operator;
-            //    }
-            //    else if (Calculator.Operator != '-')
-            //    {
-            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, '-');
-            //        Calculator.Operator = '-';
-            //    }
-            //}
-        }
-
-        private void Divison_Click(object sender, EventArgs e)
-        {
-            ChangeOperator('÷');
-            //if(Screen.Text!="")
-            //{
-            //    if (Calculator.Operator == 'n')
-            //    {
-            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
-            //        Calculator.Operator = '÷';
-            //        Screen.Text += Calculator.Operator;
-            //    }
-            //    else if (Calculator.Operator != '÷')
-            //    {
-            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, '÷');
-            //        Calculator.Operator = '÷';
-            //    }
-            //}
-        }
-
-
-        private void Multiplication_Click(object sender, EventArgs e)
-        {
-            ChangeOperator('x');
-            //if (Screen.Text != "")
-            //{
-            //    if (Calculator.Operator == 'n')
-            //    {
-            //        Calculator.Num1 = Convert.ToSingle(Screen.Text);
-            //        Calculator.Operator = 'x';
-            //        Screen.Text += Calculator.Operator;
-            //    }
-            //    else if (Calculator.Operator != 'x')
-            //    {
-            //        Screen.Text = Screen.Text.Replace(Calculator.Operator, 'x');
-            //        Calculator.Operator = 'x';
-            //    }
-            //}
-        }*/
+     
         void ChangeOperator(object sender, EventArgs e)
         {
-            char newOperator = Convert.ToChar((sender as Button).Tag);
+            char newOperator = Convert.ToChar((sender as Button).Tag); //Get Operator char From Tag In Button
             if (Screen.Text != "")
             {
                 if (Calculator.Operator == 'n')
