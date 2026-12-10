@@ -24,6 +24,7 @@ namespace MyCalculator
 
         public clsCalculator Calculator;
         public string ScreenDefulteValue = "0";
+<<<<<<< HEAD
 
         private void Result_Click(object sender, EventArgs e)
         { 
@@ -35,6 +36,14 @@ namespace MyCalculator
 
             short index =(short)ScreenTextAfterIgnorMinusToggle.IndexOf(Calculator.Operator);
             if (index == -1||index==Screen.Text.Length-1) // if Operator is set not found set
+=======
+        
+
+        private void Result_Click(object sender, EventArgs e)
+        { 
+            short index =(short) Screen.Text.IndexOf(Calculator.Operator);
+            if (index == -1||index==Screen.Text.Length-1) // if Operator is set not found 
+>>>>>>> 53d59d5acc589a46f051089f8ceb90914f458ecd
                 return;
 
             Calculator.Num2 = Convert.ToSingle(ScreenTextAfterIgnorMinusToggle.Substring(index+1));
@@ -43,10 +52,14 @@ namespace MyCalculator
             Calculator.Operator = 'n'; // reset operator
 
         }
+<<<<<<< HEAD
 
+=======
+     
+>>>>>>> 53d59d5acc589a46f051089f8ceb90914f458ecd
         void ChangeOperator(object sender, EventArgs e)
         {
-            char newOperator = Convert.ToChar((sender as Button).Tag);
+            char newOperator = Convert.ToChar((sender as Button).Tag); //Get Operator char From Tag In Button
             if (Screen.Text != "")
             {
                 if (Calculator.Operator == 'n')
